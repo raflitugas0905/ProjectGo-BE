@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoTask — To‑Do dengan Golang (SQLite)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>GoTask <span class="badge">Golang + SQLite</span></h1>
+    <p class="tagline">Now powered by database — multi-user ready (next).</p>
+  </header>
+
+  <main>
+    <section class="create">
+      <input id="title" type="text" placeholder="Judul tugas..." aria-label="Judul">
+      <input id="notes" type="text" placeholder="Catatan (opsional)" aria-label="Catatan">
+      <input id="category" type="text" placeholder="Kategori (cth: Kuliah, Kerja)" aria-label="Kategori">
+      <input id="due" type="date" aria-label="Tenggat">
+      <select id="priority" aria-label="Prioritas">
+        <option>Medium</option>
+        <option>Low</option>
+        <option>High</option>
+      </select>
+      <button id="addBtn">Tambah</button>
+    </section>
+
+    <section class="stats">
+      <div>Total: <span id="total">0</span></div>
+      <div>Selesai: <span id="done">0</span></div>
+      <div>Belum: <span id="todo">0</span></div>
+      <div class="filter">
+        <label>Filter:
+          <select id="filter">
+            <option value="all">Semua</option>
+            <option value="todo">Belum Selesai</option>
+            <option value="done">Selesai</option>
+            <option value="overdue">Terlambat</option>
+          </select>
+        </label>
+      </div>
+      <div class="sort">
+        <label>Urutkan:
+          <select id="sort">
+            <option value="priority-desc">Prioritas (High → Low)</option>
+            <option value="due-asc">Tenggat (Terdekat)</option>
+            <option value="created-asc">Terlama</option>
+            <option value="created-desc">Terbaru</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <ul id="list" class="list"></ul>
+  </main>
+
+  <footer>
+    <small>Made with ❤ by Go + SQLite + Vanilla JS</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
